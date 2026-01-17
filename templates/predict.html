@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri - Disease Prediction</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style type="text/css">
+    .hide {
+      display: none;
+    }
+
+    html body {
+      font-family: sans-serif;
+      background-image: url(../static/Layout_BackgndImage.png);
+      background-size: cover;
+      padding: 10px 0 0 0;
+
+    }
+
+    .header {
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: -4rem;
+    }
+
+    .header-outer-box {
+      height: 136px;
+      width: 1000px;
+      overflow: hidden;
+    }
+
+    .header-box {
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff; opacity: 90%;
+      border: 1px solid #52B788;
+      border-radius: 20px;
+    }
+
+    .model-details {
+      margin-top: 100px;
+      color: #FFEEDB;
+      font-size: 2.95rem;
+    }
+
+    .model-desc {
+      color: #FFEEDB;
+    }
+
+    .crop-img {
+      background-size: cover;
+      padding: 0;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .pred-desc {
+      margin-top: 100px;
+      color: #FFEEDB;
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    .details {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    .disease-table {
+      color: #FFEEDB;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgb(5, 74, 5);
+      border-radius: 10px;
+      background: rgba(0, 50, 0, 0.4);  
+      backdrop-filter: blur(9.1px);
+      -webkit-backdrop-filter: blur(9.1px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      padding: 3rem;
+      width: 90%;
+    }
+
+    .disease-desc {
+      width: 500px;
+      color: #FFEEDB;
+      display: block;
+    }
+
+    .disease-found {
+      font-size: 1.6rem;
+    }
+
+    .confidence {
+      font-size: 1.4rem;
+      color: #67C1F8;
+    }
+
+    .cure {
+      font-size: 1.4rem;
+      color: rgb(255, 255, 104);
+      margin-bottom: 0;
+    }
+
+    .preventive-measure{
+      font-size: 0.8rem;
+      color: white;
+      margin-right: 50px;
+      margin-left: 68px;
+      margin-top: -20px;
+    }
+
+    .try-next {
+      display: flex;
+      gap: 10rem;
+      justify-content: center;
+      align-items: center;
+      height: 40px;
+      width: 120px;
+      background-color: #21632d;
+      border: 1px solid #011627;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      margin-left: 80px;
+      margin-right: 80px;
+    }
+
+    .try-next:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      background-color: #2c8b3d;
+    }
+
+    a {
+      color: #FFEEDB;
+    }
+
+    a:hover{
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+    }
+
+    .select-dropdown {
+      background-color: #498467;
+      color: #fff;
+    }
+
+    .select-dropdown:hover, .select-dropdown:onclick {
+      background-color: #52B788;
+    }
+
+    .dropdown-menu {
+      padding: 1rem;
+    }
+
+    .dropdown-item:hover {
+      cursor: pointer;
+    }
+
+    .sample_image {
+      box-shadow: 1px 1px 5px white;
+      border-radius: 2px;
+      background-size: cover;
+    }
+
+    .example {
+      margin: 50px 0px;
+    }
+
+    .example p {
+      margin-top: 100px;
+      color: #b3b3b3;
+    }
+
+    .example img {
+      padding: 10px;
+      background-size: cover;
+    }
+
+    .footer {
+      background-color: #FFEEDB;
+      padding: 50px 20px;
+      height: 200px;
+      margin-top: 220px;
+    }
+
+    .footer ul {
+      list-style-type: none;
+    }
+
+    .footer ul li {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-radius: 50px;
+      margin: 5px;
+    }
+
+    .footer ul li a {
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .developer {
+      display: inline-block;
+      height: 100px;
+      width: 120px;
+      text-align: center;
+    }
+
+    #developed-text {
+      color: #011627;
+      margin: 0px;
+      margin-left: 2px;
+      padding: 0px;
+    }
+
+    #logo-list {
+      margin-top: 20px;
+      padding-left: 10px;
+    }
+
+    .logo {
+      margin-left: 6px;
+      height: 50px;
+      width: 50px;
+      background-image: url(../static/Agrihub_logo.png);
+      background-size: cover;
+    }
+
+    .agrihub_logo-div {
+      margin-left: 10px;
+      margin-top: 0px;
+      gap: 1rem;
+    }
+
+    .agrihub-text {
+      color: black;
+      display: flex;
+      padding: 4px 4px 4px 2px;
+      font-weight: 600;
+    }
+
+    #agri {
+      color: #2c8b3d;
+    }
+
+    #hub {
+      color: #2e539e;
+    }
+    </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-outer-box">
+      <div class="header-box">
+        <h1 class="text-center title">Agricultural Crop Disease Diagnosis</h1>
+        <p class="text-center description">Agriculture Crop Disease Detection Using Deep Learning</p>
+      </div>
+    </div>
+  </div>
+  <div class="text-center file-input-container">
+      <h4 class="model-details" style="font-family:'system-ui'">Soyabean Disease Detection model</h4>
+  </div>
+  <div class="container">
+      <p class="pred-desc">Prediction Results</p>
+      <div class="disease-table">
+        <div class="col-sm-6 disease-desc" style="margin: 0px;">
+          <img src="data:image/jpeg;charset=utf-8;base64, {{ user_image_b64 }}" alt="User Image" width="260px" height="260px" class="crop-img rounded">
+        </div>
+        <div class="col-sm-6 details">
+          <p class="disease-desc disease-found"><b>Disease found : </b>{{ disease_name }}</p>
+          <p class="disease-desc confidence"><b>Result Confidence : </b>{{ accuracy }}%</p>
+          <p class="disease-desc cure"><b>Common Cure</b></p>
+          <p class="preventive_measure">{{ preventive_measures }}</p>
+          <div class="try-next"> <a href="{{ url_for('home') }}"><b>Try Next One</b></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer">
+    <div class="developer">
+      <p id="developed-text"><b>Developed By:</b></p>
+      <ul id="logo-list">
+        <div class="agrihub_logo-div">
+          <div class="logo"></div>
+          <a href="https://agrihub.iiti.ac.in/" class="agrihub-text" target="_blank">
+            <div id="agri">Agri</div>
+            <div id="hub">Hub</div>
+          </a></li>
+        </div>
+      </ul>
+    </div>
+  </div>
+  
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

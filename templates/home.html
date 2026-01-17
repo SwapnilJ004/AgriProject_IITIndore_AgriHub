@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agri - Disease Detection</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style type="text/css">
+    * {
+      color: #011627;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    html body {
+      font-family: sans-serif;
+      background-image: url(../static/Layout_BackgndImage.png);
+      background-size: cover;
+      padding: 10px 0 0 0;
+    }
+
+    .header {
+      margin-bottom: 50px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .header-outer-box {
+      height: 136px;
+      width: 1000px;
+
+      overflow: hidden;
+    }
+
+    .header-box {
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff;
+      opacity: 90%;
+      border: 1px solid #52B788;
+      border-radius: 20px;
+    }
+
+    .model-details {
+      color: #FFEEDB;
+      font-size: 2.95rem;
+    }
+
+    .model-desc {
+      color: #FFEEDB;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .select-dropdown {
+      background-color: #498467;
+      color: #fff;
+    }
+
+    .select-dropdown:hover,
+    .select-dropdown:onclick {
+      background-color: #52B788;
+    }
+
+    .dropdown-menu {
+      padding: 1rem;
+    }
+
+    .dropdown-item:hover {
+      cursor: pointer;
+    }
+
+    .file-input-container {
+      margin: 100px 0px;
+    }
+
+    .file-input {
+      border: 2px solid #cdcdcd;
+      border-radius: 10px;
+      padding: 10px;
+      color: #FFEEDB;
+    }
+
+    .file-submit {
+      border-radius: 20px;
+      border: none;
+      padding: 10px 50px;
+      box-shadow: 1px 1px 3px #f8f8f8;
+      margin: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .file-submit:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      background: green;
+      color: white;
+    }
+
+    .sample_image {
+      box-shadow: 1px 1px 5px white;
+      border-radius: 2px;
+    }
+
+    .example {
+      margin: 50px 0px;
+    }
+
+    .example p {
+      margin-top: 100px;
+      color: #b3b3b3;
+    }
+
+    .example img {
+      padding: 10px;
+    }
+
+    .footer {
+      background-color: #FFEEDB;
+      padding: 50px 20px;
+      height: 200px;
+      margin-top: 220px;
+    }
+
+    .footer ul {
+      list-style-type: none;
+    }
+
+    .footer ul li {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-radius: 50px;
+      margin: 5px;
+    }
+
+    .footer ul li a {
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .developer {
+      display: inline-block;
+      height: 100px;
+      width: 120px;
+      text-align: center;
+    }
+
+    #developed-text {
+      color: #011627;
+      margin: 0px;
+      margin-left: 2px;
+      padding: 0px;
+    }
+
+    #logo-list {
+      margin-top: 20px;
+      padding-left: 10px;
+    }
+
+    .logo {
+      margin-left: 6px;
+      height: 50px;
+      width: 50px;
+      background-image: url(../static/Agrihub_logo.png);
+      background-size: cover;
+    }
+
+    .agrihub_logo-div {
+      margin-left: 10px;
+      margin-top: 0px;
+      gap: 1rem;
+    }
+
+    .agrihub-text {
+      color: black;
+      display: flex;
+      padding: 4px 4px 4px 2px;
+      font-weight: 600;
+    }
+
+    #agri {
+      color: #2c8b3d;
+    }
+
+    #hub {
+      color: #2e539e;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-outer-box">
+      <div class="header-box">
+        <h1 class="text-center title">Agricultural Crop Disease Diagnosis</h1>
+        <p class="text-center description">Agriculture Crop Disease Detection Using Deep Learning</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="dropdown">
+      <div class="btn-group">
+        <button class="btn btn-secondary btn-lg dropdown-toggle select-dropdown" type="button" data-toggle="dropdown"
+          aria-haspopup="true" aria-expanded="false">
+          Select Crop
+        </button>
+        <div class="dropdown-menu">
+          <a id='dropdown' class="dropdown-item">Soyabean</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="file-input-container1" class="text-center file-input-container hide">
+      <h4 class="model-details" style="font-family:'system-ui'">Soyabean Disease Detection model</h4>
+      <p class="model-desc"></p>
+      <br>
+      <br>
+      <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" class="file-input" placeholder="Pick a File" required />
+        </br>
+        <button type="submit" value="Multiclass Model" name="model-type" class="file-submit">Predict</button>
+      </form>
+      <p>{{ error }}</p>
+    </div>
+
+    <div class="text-center example">
+      <p>* Image should only contain the diseased part as shown below.</p>
+
+      <a target="blank">
+        <img src="static/sample_image_1.jpg" width="200px" height="200px" class="sample_image" title="SampleImage"
+          alt="Image">
+      </a>
+      <a target="blank">
+        <img src="static/sample_image_2.jpg" width="200px" height="200px" class="sample_image" title="SampleImage"
+          alt="Image">
+      </a>
+      <a target="blank">
+        <img src="static/sample_image_3.jpg" width="200px" height="200px" class="sample_image" title="SampleImage"
+          alt="Image">
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="developer">
+      <p id="developed-text"><b>Developed By:</b></p>
+      <ul id="logo-list">
+        <div class="agrihub_logo-div">
+          <div class="logo"></div>
+          <a href="https://agrihub.iiti.ac.in/" class="agrihub-text" target="_blank">
+            <div id="agri">Agri</div>
+            <div id="hub">Hub</div>
+          </a></li>
+        </div>
+      </ul>
+    </div>
+  </div>
+
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+  <script src="../static/custom_scripts.js"></script>
+</body>
+
+</html>

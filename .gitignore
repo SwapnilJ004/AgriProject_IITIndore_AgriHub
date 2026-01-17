@@ -1,0 +1,3 @@
+static/images*
+models/multiclass_models_h5
+models/multiclass_models_tflite

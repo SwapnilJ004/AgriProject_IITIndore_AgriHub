@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error Page</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style type="text/css">
+    * {
+      color: #011627;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    html body {
+      font-family: sans-serif;
+      background-image: url(../static/Layout_BackgndImage.png);
+      background-size: cover;
+      padding: 10px 0 0 0;
+    }
+
+    .header {
+      margin-bottom: 50px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .header-outer-box {
+      height: 136px;
+      width: 1000px;
+      overflow: hidden;
+    }
+
+    .header-box {
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background-color: #fff;
+      opacity: 90%;
+      border: 1px solid #52B788;
+      border-radius: 20px;
+    }
+
+    .model-details {
+      color: #FFEEDB;
+      font-size: 2.95rem;
+    }
+
+    .model-desc {
+      color: #FFEEDB;
+    }
+
+    .error-message {
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-wrap: wrap;
+      gap: 2.2rem;
+    }
+
+    .error-text {
+      color: white;
+      width: 100%;
+    }
+
+    .try-next {
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 40px;
+      width: 120px;
+      background-color: #21632d;
+      border: 1px solid #011627;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .try-next:hover {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      background-color: #2c8b3d;
+    }
+
+    .footer {
+      background-color: #FFEEDB;
+      padding: 50px 20px;
+      height: 200px;
+      margin-top: 220px;
+    }
+
+    .footer ul {
+      list-style-type: none;
+    }
+
+    .footer ul li {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #ffffff;
+      border-radius: 50px;
+      margin: 5px;
+    }
+
+    .footer ul li a {
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .developer {
+      display: inline-block;
+      height: 100px;
+      width: 120px;
+      text-align: center;
+    }
+
+    #developed-text {
+      color: #011627;
+      margin: 0px;
+      margin-left: 2px;
+      padding: 0px;
+    }
+
+    #logo-list {
+      margin-top: 20px;
+      padding-left: 10px;
+    }
+
+    .logo {
+      margin-left: 6px;
+      height: 50px;
+      width: 50px;
+      background-image: url(../static/images/Agrihub_logo.png);
+      background-size: cover;
+    }
+
+    .agrihub_logo-div {
+      margin-left: 10px;
+      margin-top: 0px;
+      gap: 1rem;
+    }
+
+    .agrihub-text {
+      color: black;
+      display: flex;
+      padding: 4px 4px 4px 2px;
+      font-weight: 600;
+    }
+
+    #agri {
+      color: #2c8b3d;
+    }
+
+    #hub {
+      color: #2e539e;
+    }
+  </style>
+
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-outer-box">
+      <div class="header-box">
+        <h1 class="text-center title">Agricultural Crop Disease Diagnosis</h1>
+        <p class="text-center description">Agriculture Crop Disease Detection Using Deep Learning</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="error-message">
+    <h2 class="error-text">Error occured while uploading file: {{error if error else "Something went wrong."}}</h2>
+    <div class="try-next"> <a href="{{ url_for('home') }}"><b class="try-next">Go to home</b></a></div>
+  </div>
+
+  <div class="footer">
+    <div class="developer">
+      <p id="developed-text"><b>Developed By:</b></p>
+      <ul id="logo-list">
+        <div class="agrihub_logo-div">
+          <div class="logo"></div>
+          <a href="https://agrihub.iiti.ac.in/" class="agrihub-text" target="_blank">
+            <div id="agri">Agri</div>
+            <div id="hub">Hub</div>
+          </a></li>
+        </div>
+      </ul>
+    </div>
+  </div>
+
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+  <script src="../static/custom_scripts.js"></script>
+</body>
+
+</html>
